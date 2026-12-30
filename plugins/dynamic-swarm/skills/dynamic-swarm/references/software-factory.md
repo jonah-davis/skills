@@ -28,6 +28,14 @@ Use the same exact `--scope` value for writers that could conflict. Scope names 
 - On failure, stop downstream promotion. Assign one owner to reproduce the failure, fix it and rerun affected checks. Retry transient failures only within a bounded retry policy. Stop a repeated attempt that produces no new evidence. Report unresolved failures and blocked work explicitly.
 - Respect required review, branch protection and release permissions. Worker dispatch grants no authority to publish, deploy or change access. Finish when acceptance criteria pass and all assignments are reconciled. Track time to a verified change, queue delays and rework to identify bottlenecks.
 
+## Evaluate the whole delivery process
+
+Write a user-visible scenario and expected invariant before coding. Keep at least one independent case outside the implementation context. For a parser, test a valid fixture, duplicate keys at two depths and invalid input with an expected error. A separate verifier maintains the oracle. Reject changes to that oracle made solely to pass the candidate. For an external dependency, exercise realistic timeouts, partial writes and retries in an isolated fixture or test double. Record which behavior remains unverified against the real service.
+
+Bound work in progress by independent scopes, available seats and the capacity to integrate. Keep a single owner for integration and release. On an abandoned task, reconcile worker termination, inspect partial changes, then explicitly reassign. Check for starvation each wave. Compare candidates on the same base, independent scenarios, elapsed time, confirmed turns, estimated versus measured cost, retries and defects found after integration. Avoid optimizing for raw worker count.
+
+Before release, check compatibility, migration reversibility, monitoring and a rollback target. Smoke-test the exact candidate and record the release decision. If an authorized rollout fails, stop promotion and follow the existing rollback plan. Preserve evidence and add the failure as a regression.
+
 ## Further reading
 
 - [DoD software engineering guide, section 6.4 on software factories](https://www.cto.mil/wp-content/uploads/2025/08/SWE-Guide-July2025-secured-1.pdf#page=85)

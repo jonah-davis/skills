@@ -1,9 +1,21 @@
 {
   "name": "jonah-davis",
   "interface": {
-    "displayName": "Jonah Davis · Skills"
+    "displayName": "Jonah Davis Skills"
   },
   "plugins": [
+    {
+      "name": "asd-ste100-writing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/asd-ste100-writing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
     {
       "name": "dynamic-swarm",
       "source": {

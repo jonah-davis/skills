@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simplified Technical English"
+  short_description: "Draft and review ASD-STE100 technical text"
+  default_prompt: "Use $asd-ste100-writing to revise my draft and flag terms that need manual review."

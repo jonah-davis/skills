@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "asd-ste100-writing",
+  "version": "1.0.0",
+  "description": "Draft Simplified Technical English and review vocabulary against local word lists.",
+  "author": { "name": "Hermes Agent" },
+  "repository": "https://github.com/jonah-davis/skills"
+}

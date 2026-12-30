@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "repository": "jonah-davis/skills",
+  "skills": [
+    {
+      "name": "asd-ste100-writing",
+      "version": "1.0.0",
+      "description": "Draft or revise Simplified Technical English for technical manuals and procedures, and review vocabulary using local ASD-STE100 Issue 9 word lists.",
+      "path": "plugins/asd-ste100-writing/skills/asd-ste100-writing",
+      "sha256": "04f273005ce2e90821e0f7ec4f583bdda8e8a59b8d1ff9b8fcd462eef1259609"
+    },
+    {
+      "name": "dynamic-swarm",
+      "version": "2.1.0",
+      "description": "Run independent work in parallel with automatic agent dispatch, recursive follow-ups, a shared SQLite journal and a live terminal graph. Use when asked to swarm, maximize agents, coordinate multi-part research or run a software factory with independent validation.",
+      "path": "plugins/dynamic-swarm/skills/dynamic-swarm",
+      "sha256": "b669bbfcdbcbc9376a5ac74e59b8b32d6ad609001d83673815e4c01437f42df4"
+    },
+    {
+      "name": "screen-cv",
+      "version": "1.1.0",
+      "description": "Decide whether an unchanged CV or resume merits a first-round interview against exact job postings using a swarm of independent, exceptionally demanding, adversarial recruiter and technical screeners. Also use for job-fit ranking, evidence audits, optional iterative CV optimization, blind comparisons, and ATS/layout QA.",
+      "path": "plugins/screen-cv/skills/screen-cv",
+      "sha256": "962f38fef0090b54cca80c000a0aaacd2d730d9712444004bb46cc80c9375382"
+    }
+  ]
+}

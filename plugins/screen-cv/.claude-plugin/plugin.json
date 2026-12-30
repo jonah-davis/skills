@@ -1,0 +1,5 @@
+{
+  "name": "screen-cv",
+  "version": "1.1.0",
+  "description": "Decide whether an unchanged CV or resume merits a first-round interview against exact job postings using a swarm of independent, exceptionally demanding, adversarial recruiter and technical screeners. Also use for job-fit ranking, evidence audits, optional iterative CV optimization, blind comparisons, and ATS/layout QA."
+}

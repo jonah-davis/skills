@@ -1,0 +1,5 @@
+{
+  "name": "dynamic-swarm",
+  "version": "2.1.0",
+  "description": "Run independent work in parallel with automatic agent dispatch, recursive follow-ups, a shared SQLite journal and a live terminal graph. Use when asked to swarm, maximize agents, coordinate multi-part research or run a software factory with independent validation."
+}

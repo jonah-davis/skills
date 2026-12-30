@@ -184,6 +184,8 @@ def plan(config, tasks, active, spent):
         settled = spent.get("usd", None if paid else 0)
         if input_price is None:
             cost_error = "dollar budget requires input and output prices"
+        elif not spent.get("coordinator_usd_known", True):
+            cost_error = "report cumulative coordinator cost with root-usage TOKENS --usd USD"
         elif settled is None or any(item.get("usd") is None for item in active):
             cost_error = "dollar budget requires pricing for settled and reserved work"
         else:

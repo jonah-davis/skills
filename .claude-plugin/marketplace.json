@@ -1,0 +1,23 @@
+{
+  "name": "jonah-davis",
+  "owner": {
+    "name": "jonah-davis"
+  },
+  "plugins": [
+    {
+      "name": "asd-ste100-writing",
+      "source": "./plugins/asd-ste100-writing",
+      "description": "Draft or revise Simplified Technical English for technical manuals and procedures, and review vocabulary using local ASD-STE100 Issue 9 word lists."
+    },
+    {
+      "name": "dynamic-swarm",
+      "source": "./plugins/dynamic-swarm",
+      "description": "Run independent work in parallel with automatic agent dispatch, recursive follow-ups, a shared SQLite journal and a live terminal graph. Use when asked to swarm, maximize agents, coordinate multi-part research or run a software factory with independent validation."
+    },
+    {
+      "name": "screen-cv",
+      "source": "./plugins/screen-cv",
+      "description": "Decide whether an unchanged CV or resume merits a first-round interview against exact job postings using a swarm of independent, exceptionally demanding, adversarial recruiter and technical screeners. Also use for job-fit ranking, evidence audits, optional iterative CV optimization, blind comparisons, and ATS/layout QA."
+    }
+  ]
+}

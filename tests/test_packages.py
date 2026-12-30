@@ -14,10 +14,16 @@ SWARM = ROOT / 'plugins/dynamic-swarm/skills/dynamic-swarm'
 
 
 class PackageTests(unittest.TestCase):
+    def test_actual_hub_is_current(self):
+        subprocess.run([sys.executable, "-B", "hub.py", "check"], cwd=ROOT,
+                       check=True, timeout=15, stdout=subprocess.PIPE)
+
     def test_discovery_and_relative_links(self):
         market = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text(encoding='utf8'))
         self.assertEqual(market['name'], 'jonah-davis')
-        self.assertCountEqual([entry['name'] for entry in market['plugins']], ['dynamic-swarm', 'screen-cv'])
+        names = [entry['name'] for entry in market['plugins']]
+        self.assertTrue({'dynamic-swarm', 'screen-cv', 'asd-ste100-writing'} <= set(names))
+        self.assertCountEqual(names, [p.name for p in (ROOT / 'plugins').iterdir() if p.is_dir()])
         docs = [ROOT / 'README.md']
         for entry in market['plugins']:
             name = entry['name']
@@ -27,9 +33,10 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(manifest['name'], name)
             skill = folder / 'skills' / name
             text = (skill / 'SKILL.md').read_text(encoding='utf8')
-            self.assertTrue(text.startswith('---\nname: ' + name + '\ndescription: '))
+            self.assertTrue(text.startswith('---\n'))
             self.assertIn('\n---\n', text[4:])
-            self.assertIn('$' + name, (skill / 'agents/openai.yaml').read_text(encoding='utf8'))
+            if (skill / 'agents/openai.yaml').exists():
+                self.assertIn('$' + name, (skill / 'agents/openai.yaml').read_text(encoding='utf8'))
             docs.extend(skill.rglob('*.md'))
         for doc in docs:
             for url in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf8')):

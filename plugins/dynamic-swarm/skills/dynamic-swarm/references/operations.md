@@ -54,7 +54,7 @@ The host call and the local reservation cannot be one atomic operation. Never re
 
 ## Dependencies and follow-ups
 
-Use `--after JOB [JOB ...]` for prerequisites. Queue prerequisites first. Only completed jobs marked `done` unlock their dependents. Use `--scope LABEL` repeatedly for resources a writer needs. Pick consistent labels using letters, digits, hyphens and underscores. Labels serialize writers in this journal. They do not provide filesystem locks. See the [software delivery example](software-factory.md).
+Use `--after JOB [JOB ...]` for prerequisites. Queue prerequisites first. A prerequisite must be done or have a verified recovery before its consumers can run. Use `--scope LABEL` repeatedly for resources a writer needs. Pick consistent labels using letters, digits, hyphens and underscores. Labels serialize writers in this journal. They do not provide filesystem locks. See the [software delivery example](software-factory.md).
 
 ```sh
 python swarm.py run.sqlite message facts examples finding "The client return type changed" --key client-result
@@ -73,3 +73,23 @@ Use `python swarm_view.py run.sqlite --watch` in a separate terminal. Use `--rep
 Record `status JOB waiting "Reason"` for a live worker awaiting information. Record `settle JOB done "Evidence" --input-tokens N --output-tokens M` with disjoint measured usage when available. Omit both counts to book the estimated reservation. For coordinator totals use `root-usage TOKENS --usd USD` with cumulative, coordinator-only values. Keep quota percentages separate from costs.
 
 Resolve work completed locally with `resolve JOB done "Evidence"`. Mark failures, blocked dependencies and cancellations explicitly. Do not call blocked jobs successful. After all assignments are reconciled, record `finish done "Verified outcome"` or the relevant failure state.
+
+## Recovery drill
+
+For a failed job named `build` holding scope `artifacts`, queue a distinct repair. Preserve the prerequisite list of the original job. Do not include the failed job itself as a prerequisite. Dispatch and settle the repair normally.
+
+~~~sh
+python swarm.py run.sqlite queue rebuild "Repair failed build" --scope artifacts --result "Verified artifact and log"
+python swarm.py run.sqlite propose --json
+~~~
+
+After checking the new artifact and settling `rebuild` as done, run the following.
+
+~~~sh
+python swarm.py run.sqlite recover build rebuild "Checked matching artifact and passing build log"
+python swarm.py run.sqlite propose --json
+~~~
+
+A replacement must be queued after the original failure, cover the original write scopes and respect the prerequisites. Each successful replacement covers one failed, cancelled or blocked job. Keep both histories and charges. A premature local `resolve ... done` cannot bypass a dependency or active writer. An unrecovered failure prevents `finish done`. If repair is out of scope, record the actual non-success outcome.
+
+On restart inspect `state` for pending_dispatch, reservations and host handles. Resolve uncertain launches through the host before retrying. Admissions include reservations and are distinct from confirmed turns. Quota and slot observations have separate timestamps. Unknown coordinator spending remains unknown. With a dollar cap, report cumulative coordinator tokens and cost via `root-usage` before relying on a new admission. Never fill in an unknown amount with zero.

@@ -12,3 +12,12 @@ Checked December 11, 2026, Pacific time. The GitHub links below pin the revision
 
 - A queued message and a new turn are distinct events. OpenAI documents `send_message` as queuing information and `followup_task` as starting or resuming a non-root agent. Check the host's available primitives when implementing a follow-up. [OpenAI multi-agent collaboration actions](https://developers.openai.com/api/docs/guides/responses-multi-agent)
 - Metering needs a defined scope. In the Agents API, turn usage can be missing and a root total can include child turns. Keep a missing observation explicit and reconcile using one accounting basis. Cached input rates, tool charges, and services can affect the eventual invoice. [OpenAI observability and usage](https://developers.openai.com/api/docs/guides/agents-api/observability)
+
+## Field reports reviewed 2026-12-29
+
+- [OpenAI, Symphony, April 2026](https://openai.com/index/open-source-codex-orchestration-symphony/) describes orchestrating work from issue states with isolated workspaces. Use explicit lifecycle transitions and reconcile interrupted work.
+- [StrongDM, February 2026](https://factory.strongdm.ai/) describes an engineering team using external scenarios and simulated integrations. Keep independent acceptance cases and mark what mocks cannot verify.
+- [Cursor, January 2026](https://cursor.com/blog/scaling-agents) reports coordination problems at high concurrency. Use explicit ownership, evidence at handoff and reconciliation of abandoned work.
+- [Cursor, July 2026](https://cursor.com/blog/agent-swarm-model-economics) compares agents on a specific workload with held-out checks. Evaluate the finished artifact against fixed criteria and record cost. Recheck on the actual task before choosing a model or asserting a speedup.
+
+These are first-party accounts. Maximum useful concurrency is a scheduling preference. It carries no guarantee of lower cost, lower latency or higher quality.

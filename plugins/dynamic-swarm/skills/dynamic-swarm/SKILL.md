@@ -7,6 +7,10 @@ description: Run independent work in parallel with automatic agent dispatch, rec
 
 Start as many useful agents as the host and the task allow. Do not ask the user to plan, approve, confirm or restart a wave. Apply the same rule to retries, recursive children and follow-ups. A wave is a scheduling decision, never a claim of user consent. Respect the user's scope, host restrictions, explicit budgets and any separate authorization needed for consequential actions.
 
+## Establish host capabilities
+
+Check the actual host for native launch, resume, messaging, quota and roster support. List the available model IDs if diversity was requested. Record the model actually selected and failures separately. If only the coordinator can spawn, route child requests to it and preserve parent IDs. Without resume, queue a fresh scoped job with the necessary evidence. Without Python or shared storage, use a single coordinator-owned table with the same states, costs and scopes. Do not share a SQLite database through a synced folder or across machines. Without workers, perform eligible work locally and disclose zero launches.
+
 ## Start and fill the available slots
 
 1. Identify concrete deliverables, acceptance criteria, dependencies and a stopping condition. Split work across independent scopes. When useful, assign a separate reviewer to seek counterexamples or reproduce results. Do not duplicate an assignment to pad the count. For development, use [the software factory workflow](references/software-factory.md).
@@ -22,6 +26,6 @@ Start as many useful agents as the host and the task allow. Do not ask the user 
 - Use `message SRC DST KIND TEXT --key UNIQUE_ID` for a finding, progress report, question or follow-up. Notify a running peer through the host's non-waking message tool. Check `inbox ID --after SEQ` between work steps.
 - Queue a new question only when concrete evidence justifies it. Supply `--parent`, `--evidence` and an exact result. Use `--target` for an idle agent, including a self-check. All turns share the same capacity and spending limits. Default depth is two. Stop a branch once it meets its objective, repeats existing work or yields no new evidence.
 - On confirmed launch failure record `unstarted`. For uncertain launches, reconcile the host roster before retrying. Settle each confirmed turn exactly once with a verified result or a specific failure. Prefer measured worker-only token counts, otherwise use the labeled estimate. Avoid double counting coordinator usage.
-- Check the combined result against the acceptance criteria. Report verified work, actual worker counts, unresolved issues and measured versus estimated usage. Include the live graph command when appropriate. Never invent worker activity if the host lacks native agents.
+- Check the combined result against the acceptance criteria. Report verified work, actual worker counts, unresolved issues and measured versus estimated usage. Include the live graph command when appropriate. A failed, cancelled or blocked job needs a verified replacement and a recorded recovery before success. If a prerequisite changes, invalidate affected evidence and re-run its consumers. Never invent worker activity if the host lacks native agents.
 
 See [public design references](references/public-patterns.md) for the original coordination patterns.
