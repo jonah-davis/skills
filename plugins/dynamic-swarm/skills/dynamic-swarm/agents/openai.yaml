@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dynamic Swarm"
+  short_description: "Run independent agents at full available capacity"
+  default_prompt: "Use $dynamic-swarm to start the maximum useful parallel work automatically, verify the results, and report any gaps."

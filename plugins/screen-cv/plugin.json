@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "screen-cv",
+  "version": "1.0.0",
+  "description": "Evaluate CV evidence against job postings through independent first-round reviews.",
+  "author": {
+    "name": "jonah-davis"
+  },
+  "repository": "https://github.com/jonah-davis/skills"
+}

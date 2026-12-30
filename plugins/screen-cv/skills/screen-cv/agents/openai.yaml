@@ -1,0 +1,5 @@
+interface:
+  display_name: Screen a CV
+  short_description: Strict first-round interview screening and CV optimization
+  default_prompt: Use $screen-cv to judge whether my unchanged CV would get a first-round
+    interview for these vacancies. Be highly critical.

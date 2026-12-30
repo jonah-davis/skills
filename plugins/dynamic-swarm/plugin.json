@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dynamic-swarm",
+  "version": "2.0.0",
+  "description": "Schedule independent agents at full available capacity, coordinate work and inspect a live graph.",
+  "author": {
+    "name": "jonah-davis"
+  },
+  "repository": "https://github.com/jonah-davis/skills"
+}
